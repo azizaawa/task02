@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نموذج تسجيل المستخدم</title>
+</head>
+<body>
+    <h1>تسجيل مستخدم جديد</h1>
+
+    <form action="/register" method="POST" enctype="multipart/form-data">
+        <!-- المهمة 1: المعلومات الشخصية -->
+        <fieldset>
+            <legend>المعلومات الشخصية</legend>
+
+            <label for="fullname">الاسم الكامل:</label><br>
+            <input type="text" id="fullname" name="fullname" required minlength="3"><br><br>
+
+            <label for="email">البريد الإلكتروني:</label><br>
+            <input type="email" id="email" name="email" required><br><br>
+
+            <label for="password">كلمة المرور:</label><br>
+            <input type="password" id="password" name="password" required minlength="8"><br><br>
+
+            <label for="confirm-password">تأكيد كلمة المرور:</label><br>
+            <input type="password" id="confirm-password" name="confirm-password" required minlength="8"><br><br>
+
+            <label for="dob">تاريخ الميلاد:</label><br>
+            <input type="date" id="dob" name="dob" required>
+        </fieldset>
+
+        <br>
+
+        <!-- المهمة 2: معلومات التواصل -->
+        <fieldset>
+            <legend>معلومات التواصل</legend>
+
+            <label for="phone">رقم الهاتف:</label><br>
+            <input
+                type="tel"
+                id="phone"
+                name="phone"
+                pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+                title="أدخل رقم الهاتف بهذا التنسيق: 059-123-4567"
+            ><br><br>
+
+            <label for="address">العنوان:</label><br>
+            <textarea id="address" name="address" rows="3" cols="40"></textarea><br><br>
+
+            <label for="city">المدينة:</label><br>
+            <select id="city" name="city">
+                <option value="">-- اختر المدينة --</option>
+                <option value="Gaza">غزة</option>
+                <option value="Khan Younis">خان يونس</option>
+                <option value="Rafah">رفح</option>
+                <option value="Deir al-Balah">دير البلح</option>
+                <option value="Jabalia">جباليا</option>
+            </select>
+        </fieldset>
+
+        <br>
+
+        <!-- المهمة 3: التفضيلات -->
+        <fieldset>
+            <legend>التفضيلات</legend>
+
+            <p>الجنس:</p>
+            <input type="radio" id="male" name="gender" value="male">
+            <label for="male">ذكر</label>
+
+            <input type="radio" id="female" name="gender" value="female">
+            <label for="female">أنثى</label>
+
+            <br><br>
+
+            <p>الاهتمامات:</p>
+            <input type="checkbox" id="coding" name="interests" value="Coding">
+            <label for="coding">البرمجة</label><br>
+
+            <input type="checkbox" id="design" name="interests" value="Design">
+            <label for="design">التصميم</label><br>
+
+            <input type="checkbox" id="gaming" name="interests" value="Gaming">
+            <label for="gaming">الألعاب</label><br>
+
+            <input type="checkbox" id="reading" name="interests" value="Reading">
+            <label for="reading">القراءة</label><br>
+
+            <input type="checkbox" id="sports" name="interests" value="Sports">
+            <label for="sports">الرياضة</label>
+
+            <br><br>
+
+            <label for="skill">مستوى المهارة (من 1 إلى 10):</label><br>
+            <input type="range" id="skill" name="skill" min="1" max="10" value="5">
+        </fieldset>
+
+        <br>
+
+        <!-- المهمة 4: الصورة الشخصية -->
+        <fieldset>
+            <legend>الصورة الشخصية</legend>
+
+            <label for="photo">اختر صورتك الشخصية:</label><br>
+            <input type="file" id="photo" name="photo" accept="image/*">
+        </fieldset>
+
+        <br>
+
+        <!-- المهمة 5: الموافقة والأزرار -->
+        <input type="checkbox" id="terms" name="terms" required>
+        <label for="terms">أوافق على الشروط والأحكام</label>
+
+        <br><br>
+
+        <button type="submit">تسجيل</button>
+        <button type="reset">مسح النموذج</button>
+    </form>
+</body>
+</html>
